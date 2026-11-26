@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-ground="sand" data-buttons="solid" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chaman Kumar: Mac and web apps, built in Boston</title>
+<meta name="description" content="EyeLine, FreshRoles and Start Today: a teleprompter under the MacBook notch, a tech job board with no sign-up and a weight-loss tracker, all free to use.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Chaman Kumar: Mac and web apps, built in Boston">
+<meta property="og:description" content="A teleprompter under the MacBook notch, a tech job board with no sign-up and a weight-loss tracker.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f4efe5">
+<!-- <link rel="canonical" href="https://bytekumar.com/"> : switch on once bytekumar.com points at GitHub Pages -->
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400..700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<!-- <html lang="en" data-radius="soft">; keep this <style> after the links: layout.css resets --ly-scale -->
+<style>
+:root {
+  --p-bg: #f4efe5; --p-surface: #e7dfcf; --p-ink: #29251e; --p-muted: #675e51;
+  --p-accent: #8c6418; --p-accent-ink: #ffffff; --p-action: #8c6418; --p-action-ink: #ffffff;
+  --p-inv-bg: #29251e; --p-inv-surface: #35312a; --p-inv-ink: #f4efe5; --p-inv-muted: #a09b92;
+  --p-inv-accent: #f4efe5; --p-inv-accent-ink: #29251e; --p-inv-action: #f4efe5; --p-inv-action-ink: #29251e;
+  --font-display: "Urbanist", system-ui, sans-serif;
+  --font-text: "Urbanist", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.04em;
+}
+</style>
+<link rel="stylesheet" href="assets/ui/base.css">
+<link rel="stylesheet" href="assets/ui/window/fragment.css">
+<link rel="stylesheet" href="assets/ui/doc/fragment.css">
+<link rel="stylesheet" href="assets/ui/checklist/fragment.css">
+<link rel="stylesheet" href="assets/ui/search/fragment.css">
+<link rel="stylesheet" href="assets/ui/notify/fragment.css">
+<link rel="stylesheet" href="assets/ui/toggles/fragment.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/liquid-type/moment.js">
+<link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
+<style>
+  /* nav-cards: one panel height for the three app cards */
+  .menu-card .panel { --p-h: 200px; }
+  .menu-card .panel > img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+  .menu-card .panel > img.is-dark { object-fit: contain; background: #120c07; }
+
+  /* hero (collage): EyeLine at work. A Mac screen inset from the frame's top-left and cut by its right and
+     bottom, the prompter hanging from the notch, a Keynote window under it, and the share card at the lower left */
+  .hero__art .ly-live::before { animation: none; }
+  /* the frame is the Mac's desktop: the menu bar across its top, the prompter hanging from the notch over a
+     Keynote window that starts 64px in and is cut by the frame's right and bottom, the share card at the lower left */
+  .hero__art > .mbar { position: absolute; inset: 0 0 auto 0; z-index: 2; height: 30px; display: flex; align-items: center; justify-content: space-between;
+    padding: 0 16px; font: 500 13px/1 var(--font-text); color: #2a2622; background: rgb(255 255 255 / .5); border-bottom: 1px solid rgb(42 38 34 / .1); }
+  .mbar span + span { margin-left: 16px; }
+  .hero__art > .ly-piece--main.kwin { top: calc(30px + var(--s-8)); bottom: -40px; z-index: 1; overflow: hidden; border-radius: 12px 0 0 0;
+    background: #fff; color: #2a2622; box-shadow: 0 0 0 1px rgb(42 38 34 / .12), 0 30px 70px -30px rgb(60 36 10 / .45); }
+  .kwin__bar { display: flex; gap: 7px; align-items: center; height: 36px; padding: 0 14px; border-bottom: 1px solid rgb(42 38 34 / .1);
+    font: 500 13px/1 var(--font-text); color: #6b6258; }
+  .kwin__bar i { width: 11px; height: 11px; border-radius: 50%; background: #ff5f57; }
+  .kwin__bar i:nth-child(2) { background: #febc2e; } .kwin__bar i:nth-child(3) { background: #28c840; }
+  .kwin__bar b { margin-left: 8px; font-weight: 500; }
+  .kwin__slide { padding: clamp(150px, 30%, 250px) var(--ly-cut-room) 0 9%; display: grid; gap: 14px; }
+  .kwin__slide strong { font: var(--display-weight) clamp(22px, 2.3vw, 34px)/1.1 var(--font-display); letter-spacing: -0.03em; max-width: 14ch; }
+  .kwin__slide span { display: block; height: 8px; border-radius: 4px; background: rgb(42 38 34 / .14); width: 62%; }
+  .kwin__slide span + span { width: 44%; }
+  .hero__art > .ly-piece--note { left: var(--s-6); bottom: var(--s-6); width: 300px; z-index: 3; }
+  /* the prompter, drawn the way EyeLine draws it (from EyeLine's own site), held still */
+  .pm { --pm-w: 420px; --pm-h: 200px; --pm-fs: 17px; position: absolute; top: 0; left: 50%; translate: -50% 0;
+    width: min(var(--pm-w), 86%); height: var(--pm-h); z-index: 2; overflow: hidden; background: #000; border-radius: 0 0 26px 26px;
+    box-shadow: 0 0 0 1px rgb(255 255 255 / .05), 0 40px 90px -30px rgb(255 150 40 / .45); }
+  .pm__cam { position: absolute; top: 9px; left: 50%; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%; background: radial-gradient(circle, #3b5876 34%, #17171b 40%); }
+  .pm__text { position: absolute; inset: 36px 26px 14px; overflow: hidden; text-align: center; color: #fff; font: 500 var(--pm-fs)/1.45 var(--font-text);
+    -webkit-mask-image: linear-gradient(#000 74%, transparent); mask-image: linear-gradient(#000 74%, transparent); }
+  .pm__text p { margin: 0 0 .7em; }
+  .pm__glow { position: absolute; left: 6%; right: 6%; bottom: -46%; height: 82%; border-radius: 50%; pointer-events: none; opacity: .8;
+    background: radial-gradient(closest-side, rgb(255 219 138 / .95), rgb(255 150 60 / .38) 55%, transparent); filter: blur(16px); }
+  .hero__art > .pm { z-index: 3; --pm-h: clamp(120px, 30%, 210px); --pm-fs: clamp(12px, 1.2vw, 17px); }
+  @media (max-width: 1023px) { .hero__art > .ly-piece--note { left: var(--s-4); bottom: var(--s-4); width: 270px; } .hero__art > .ly-piece--main.kwin { top: calc(30px + var(--s-6)); } }
+  @media (max-width: 639px) { .hero__art > .ly-piece--main.kwin { top: calc(30px + var(--s-4)); } .hero__art > .pm { --pm-h: 58%; } .pm__text { inset: 28px 16px 10px; } .kwin__slide { padding-top: 62%; } }
+
+  /* EyeLine: its Script and Settings window, as the app draws it, cut by the frame's right and bottom */
+  #eyeline .stage > .at-corner { width: calc(100% + 8px); }
+  @media (min-width: 1024px) { #eyeline .frame--split { --ratio: 100%; } }
+  .set { height: 100%; padding: 0 calc(64px + var(--s-6)) var(--s-6) var(--s-6); font: 400 14px/1.45 var(--font-text); color: var(--u-ink); }
+  @media (max-width: 639px) { .set { padding-right: var(--s-5); } }
+  .set__bar { display: flex; align-items: center; gap: 8px; height: 44px; margin: 0 calc(-64px - var(--s-6)) 16px calc(-1 * var(--s-6)); padding: 0 16px; border-bottom: 1px solid var(--u-line); }
+  @media (max-width: 639px) { .set__bar { margin-right: calc(-1 * var(--s-5)); } }
+  .set__bar i { width: 12px; height: 12px; border-radius: 50%; background: #ff5f57; }
+  .set__bar i:nth-child(2) { background: #febc2e; } .set__bar i:nth-child(3) { background: #28c840; }
+  .set__bar b { flex: 1; text-align: center; font-weight: 500; font-size: 13px; margin-right: 52px; color: var(--u-muted); }
+  .set__head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 8px; }
+  .set__head strong { font-weight: 500; font-size: 15px; }
+  .set__head span { font-size: 13px; color: var(--u-muted); }
+  .set__doc { font-size: 14px; }
+  .set__doc p { margin: 0 0 .6em; }
+  .set__btns { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 18px; }
+  .set__btns span { padding: 5px 12px; border-radius: 7px; font-size: 13px; box-shadow: inset 0 0 0 1px var(--u-line-2); }
+  .set__btns span:first-child { background: var(--u-ink); color: var(--u-bg); box-shadow: none; }
+  .set__row { display: grid; grid-template-columns: 96px minmax(0, 1fr) 64px; align-items: center; gap: 12px; height: 34px; font-size: 13px; }
+  .set__row em { font-style: normal; text-align: right; color: var(--u-muted); font-family: var(--font-mono); font-size: 13px; }
+  .trk { position: relative; height: 4px; border-radius: 4px; background: var(--u-line-2); }
+  .trk::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--v); border-radius: 4px; background: var(--u-ink); }
+  .trk.is-accent::before { background: var(--p-accent); }
+  .trk::after { content: ""; position: absolute; top: 50%; left: var(--v); width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px var(--u-line-2), 0 1px 3px rgb(0 0 0 / .18); }
+  .set__tg { display: flex; justify-content: space-between; align-items: center; gap: 12px; height: 36px; border-top: 1px solid var(--u-line); font-size: 13px; }
+  .sw { width: 30px; height: 18px; border-radius: 9px; background: var(--u-line-2); position: relative; flex: none; }
+  .sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / .2); }
+  .sw.on { background: var(--u-ink); } .sw.on::after { left: 14px; }
+
+  /* FreshRoles: the app frame (sections-library.md, app-frame) */
+  .app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
+  .app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+  .app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
+  .app > .app__pane > .ui-panel { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
+  .app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
+  /* the open posting fills its pane: the text in the pane itself, the note in a column of its own beside it */
+  .app .ui-doc { width: 100%; height: 100%; padding: 28px 28px 0; display: grid; grid-template-columns: minmax(0, 1fr) 216px; gap: 20px; align-items: start; }
+  .app .ui-doc__page { min-height: 100%; padding: 0; border: 0; border-radius: 0; box-shadow: none; background: transparent; }
+  .app .ui-doc__note { position: relative; right: auto; top: 0; width: auto; }
+  @media (max-width: 639px) { .app .ui-doc { grid-template-columns: minmax(0, 1fr); padding: 20px 16px 0; } .app .ui-doc__note { display: none; } }
+  @media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
+  @media (max-width: 1023px) {
+    .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+    .app > .app__pane--list { max-height: 252px; }
+    .app > .app__pane--list::after { display: none; }
+    .app .ui-win__side { display: none; }
+    .app .ui-win__body { grid-template-columns: minmax(0, 1fr); }
+    .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
+  }
+  @media (max-width: 639px) {
+    .app.ui { grid-template-rows: minmax(0, 1fr); }
+    .app > .app__pane--list { display: none; }
+    .app > .app__pane + .app__pane { border-top: 0; }
+  }
+
+  /* Start Today: one panel height for the four cards; the tablet and the phone stack them into two screens */
+  #starttoday .panel { --p-h: 336px; }
+  @media (min-width: 1024px) and (max-width: 1279px) { #starttoday .panel { --p-h: 240px; } }
+  @media (max-width: 639px) { #starttoday .panel { --p-h: 160px; } }
+
+  /* the statement and its three apps */
+  #apps .mo-lt__type { max-width: 9ch; }
+  #apps .statement__line { max-width: 52ch; margin-top: var(--s-6); font-size: var(--t-lead); line-height: 1.5; color: var(--ink); }
+  .apptiles { margin-top: var(--s-9); }
+  .apptile { display: flex; align-items: center; gap: var(--s-5); }
+  .apptile img { width: 88px; height: 88px; border-radius: 22px; flex: none; }
+  .apptile span { display: grid; gap: 2px; }
+  .apptile b { font-weight: 500; font-size: var(--t-card); }
+  .apptile small { font-size: var(--t-body); color: var(--muted); }
+  @media (min-width: 640px) and (max-width: 1023px) { .apptiles { margin-top: var(--s-10); } #apps .statement__line { margin-top: var(--s-7); } }
+  @media (max-width: 1023px) { .apptiles > .apptile { grid-column: 1 / -1; } .apptile img { width: 96px; height: 96px; border-radius: 24px; } }
+  @media (max-width: 639px) { .apptile img { width: 72px; height: 72px; border-radius: 18px; } }
+
+  /* About: the tools, each with its real icon, one ruled row each */
+  #about .facts { margin: var(--s-5) 0 0; padding: 0; list-style: none; display: grid; gap: var(--s-2); }
+  @media (min-width: 1024px) { #about .frame--split { --ratio: 100%; } }
+  @media (min-width: 640px) and (max-width: 1023px) { #about .frame--split { --ratio: 62.5%; } }
+  .tools-ui { padding: 0; }
+  .tools-ui .ui-head { padding: 14px 18px; border-bottom: 1px solid var(--u-line); }
+  .tools { margin: 0; padding: 0 18px; list-style: none; }
+  .tools > li { display: flex; align-items: center; gap: 14px; height: 52px; font-size: 14px; }
+  .tools > li + li { box-shadow: inset 0 1px 0 var(--u-line); }
+  .tools > li > span:last-child { display: grid; gap: 1px; min-width: 0; }
+  .tools b { font-weight: 500; }
+  .tools small { font-size: 13px; color: var(--u-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* Start Today at the tablet: each card takes the full row (sections-library.md) */
+  @media (min-width: 640px) and (max-width: 1023px) { #starttoday .grid > .card { grid-column: 1 / -1; } #starttoday .panel { --p-h: 180px; } }
+  /* the two splits keep a shorter frame on a phone so each section stays one screen */
+  @media (max-width: 639px) { #eyeline .frame--split, #about .frame--split { --ratio: 62.5%; } }
+  /* Questions: the three apps beside the second half of the answers */
+  .faq-apps { display: grid; gap: var(--s-4); align-content: start; }
+  .faq-app { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--s-4); max-width: 320px; padding-block: var(--s-2); border-bottom: 1px solid var(--line); }
+  .faq-app img { width: 56px; height: 56px; border-radius: 14px; flex: none; }
+  .faq-app span { display: grid; gap: 2px; }
+  .faq-app b { font-weight: 500; }
+  .faq-app small { font-size: var(--t-body); color: var(--muted); }
+  #faq .faq-link { margin: var(--s-6) 0 0; }
+
+  /* the close: the name set across the wrap, sized by hand for "Chaman Kumar" */
+  .close__word { font-size: clamp(48px, 12.6vw, 182px); line-height: 1.08; }
+  @media (max-width: 639px) { .close__word { font-size: clamp(36px, 12.4vw, 72px); } }
+</style>
+</head>
+<body>
+<!-- type: software (site-kind software): one engineer's Mac and web apps, each linking to its own live site
+     deal: hero collage, nav nav-cards, close close-word, footer footer-dark, rhythm space, buttons solid, mark arc,
+           radius soft, ground sand; palette limewash-ochre (a limewash ground and an ochre accent, the same warm
+           gold as EyeLine's voice glow), type urbanist (Urbanist + DM Mono; onest and host failed hero-lines);
+           effect: none (grain-gradient was dealt for the hero frame, but the Keynote window covers it, so the frame
+           takes the lit ground plain); card grounds: none dealt (the lit ground plain); CSS grounds: none
+     moments: liquid-type on #apps (the one large line answers the pointer); word-highlight on #next (the vision
+              line inks in word by word; marquee-row was dealt first and dropped: its rail fails the edge checks here)
+     voice: facts only, a terse first person (copy-registers.md 1)
+     plan: 1 hero, EyeLine at work during a screen share (object, 1 screen) · 2 #eyeline split-text-left, its
+           Script and Settings window (object, 1) · 3 #freshroles app-frame, the new-grad list beside an open
+           NVIDIA posting (object, 1) · 4 #apps statement with the three app tiles (type, 1)
+           · 5 #starttoday features-2x2, four fragments (use, 2) · 6 #next word-highlight statement (type, 1)
+           · 7 #about split, the tools as a panel of real icons (icons, 1) · 8 #faq (calm, 1; two on a phone)
+           · footer.closing (1; two on a phone) -->
+
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span>Chaman Kumar</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item">
+        <a class="nav__link" href="#eyeline">Apps <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <a class="menu-card span-4" href="#eyeline">
+              <div class="panel"><img class="frame__img is-dark" src="img/eyeline-prompter.png" alt="The EyeLine prompter, white script on black under the camera" width="640" height="304" loading="lazy"></div>
+              <span class="t-card">EyeLine</span>
+              <span class="t-small muted">A teleprompter that hangs from the MacBook notch</span>
+            </a>
+            <a class="menu-card span-4" href="#freshroles">
+              <div class="panel"><img class="frame__img" src="img/freshroles-menu.jpg" alt="The FreshRoles job list with level, pay and H-1B tags" width="820" height="401" loading="lazy"></div>
+              <span class="t-card">FreshRoles</span>
+              <span class="t-small muted">Tech jobs from company career pages, no sign-up</span>
+            </a>
+            <a class="menu-card span-4" href="#starttoday">
+              <div class="panel"><img class="frame__img" src="img/starttoday-menu.jpg" alt="Start Today's home screen with its day count and streak" width="820" height="389" loading="lazy"></div>
+              <span class="t-card">Start Today</span>
+              <span class="t-small muted">Weight, meals and habits, kept in your browser</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#about">About</a></div>
+      <div class="nav__item"><a class="nav__link" href="#faq">Questions</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="nav__link" href="https://github.com/byteKumar">GitHub</a>
+      <a class="btn btn--primary" href="https://www.linkedin.com/in/chamankumar5">Contact me on LinkedIn</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--collage" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <h1 id="hero-h">Mac and web apps by Chaman Kumar</h1>
+        <p class="hero__lead">EyeLine puts your script under the MacBook camera. FreshRoles lists tech jobs from company career pages. Start Today tracks weight, food and habits.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="https://www.linkedin.com/in/chamankumar5">Contact me on LinkedIn<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#eyeline">See the apps</a></div>
+        <p class="hero__proof">Free to use, no account needed. EyeLine 1.0 came out on 23 November 2026.</p>
+      </div>
+      <div class="hero__art span-6 start-7" role="img" aria-label="EyeLine on a Mac during a screen share: the prompter hangs from the notch above a Keynote window, and the share card says viewers see the slides, not the script">
+        <div class="mbar" aria-hidden="true"><span>Keynote</span><span>Mon 9:41</span></div>
+        <div class="ly-piece ly-piece--main kwin" aria-hidden="true">
+          <div class="kwin__bar"><i></i><i></i><i></i><b>Product update.key</b></div>
+          <div class="kwin__slide"><strong>What we shipped this month</strong><span></span><span></span></div>
+        </div>
+        <div class="pm" aria-hidden="true">
+          <span class="pm__cam"></span>
+          <div class="pm__text">
+            <p>Thanks for joining, everyone.</p>
+            <p>Today I'll walk you through what we shipped this month.</p>
+            <p>First, the new sign-up flow. Fewer steps, fewer drop-offs.</p>
+          </div>
+          <span class="pm__glow"></span>
+        </div>
+        <div class="ly-piece ly-piece--note ly-float" aria-hidden="true">
+          <div class="ly-float__row"><span class="ly-live">Sharing screen</span><span>00:14</span></div>
+          <div class="ly-float__title">Viewers see your slides</div>
+          <div class="ly-float__row"><span>The script stays off the share</span></div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="eyeline" aria-labelledby="eyeline-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5">
+          <h2 id="eyeline-h">EyeLine, a teleprompter for the notch</h2>
+          <p class="t-lead" style="margin-top:var(--s-5)">EyeLine hangs your script from the notch, right below the camera, so you read while looking at the call. macOS keeps it out of screen shares and recordings.</p>
+          <ul class="facts" style="margin:var(--s-5) 0 0;padding:0;list-style:none;display:grid;gap:var(--s-2)">
+            <li>For macOS 14 or later, Apple silicon and Intel</li>
+            <li>A 790 KB download, free and open source</li>
+            <li>Works on Macs without a notch too</li>
+          </ul>
+          <p style="margin-top:var(--s-5)"><a class="link" href="https://bytekumar.github.io/EyeLine/">See the EyeLine site</a></p>
+        </div>
+        <div class="frame frame--split frame--lit span-6 start-7" role="img" aria-label="EyeLine's Script and Settings window: the script, Pause, Restart and Hide Prompter, scroll speed 32 points a second, text size 17 points, voice glow on">
+          <div class="stage stage--fade-br">
+            <div class="at-corner to-edge" style="--ax:56px;--ay:56px">
+              <div class="ui ui-panel set">
+                <div class="set__bar"><i></i><i></i><i></i><b>EyeLine</b></div>
+                <div class="set__head"><strong>Script</strong><span>112 words · about 45 sec spoken</span></div>
+                <div class="set__doc">
+                  <p>Thanks for joining, everyone. Today I'll walk you through what we shipped this month.</p>
+                  <p>First, the new sign-up flow. Fewer steps, fewer drop-offs.</p>
+                  <p>Second, search. Results now load while you type.</p>
+                </div>
+                <div class="set__btns"><span>Pause</span><span>Restart</span><span>Hide Prompter</span></div>
+                <div class="set__row"><span>Scroll speed</span><span class="trk is-accent" style="--v:22%"></span><em>32 pt/s</em></div>
+                <div class="set__row"><span>Text size</span><span class="trk" style="--v:18%"></span><em>17 pt</em></div>
+                <div class="set__tg" style="margin-top:8px"><span>Voice glow</span><span class="sw on"></span></div>
+                <div class="set__tg"><span>Scroll only while I'm speaking</span><span class="sw"></span></div>
+                <div class="set__tg"><span>Show in screen shares and recordings</span><span class="sw"></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="freshroles" aria-labelledby="freshroles-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <h2 class="span-5" id="freshroles-h">FreshRoles, tech jobs with no sign-up</h2>
+        <p class="span-6 start-7 t-lead" style="margin:0">Jobs come straight from company career pages, and every Apply link opens the company's own posting. Filter by level, field, pay, years asked and H-1B filings. <a class="link" href="https://bytekumar.github.io/jobboard/">See the job board</a></p>
+      </div>
+      <div class="ui app fill" role="img" aria-label="FreshRoles filtered to new-grad jobs at companies with H-1B filings, beside an open NVIDIA posting with its 836 filings marked" data-ui-pause-host>
+        <div class="app__pane app__pane--list">
+          <div class="ui ui-panel ui-win" data-ui="window" data-ui-still data-open="New" data-work="Checking" data-done="Seen">
+            <div class="ui-win__bar">
+              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="ui-win__crumb"><img src="img/freshroles-icon.svg" alt="" width="14" height="14" style="width:14px;height:14px;border-radius:4px" loading="lazy" decoding="async">FreshRoles <i>/</i> <b>New grad</b></span>
+              <span class="ui-spacer"></span>
+              <span class="ui-win__search" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span class="ui-win__ph">Search</span></span>
+            </div>
+            <div class="ui-win__body">
+              <nav class="ui-win__side" aria-hidden="true">
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></svg>All jobs</span>
+                <span class="ui-win__nav is-on"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M8 2.5 14 5.5 8 8.5 2 5.5z"/><path d="M4.5 7v3.2c1 1 2.2 1.5 3.5 1.5s2.5-.5 3.5-1.5V7"/></svg>New grad</span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg>Internships</span>
+                <span class="ui-win__label">Filters</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span>H-1B filings</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Software</span>
+              </nav>
+              <div class="ui-win__main">
+                <div class="ui-win__cols" aria-hidden="true"><span>Company</span><span>Role</span><span>H-1B</span><span>Age</span></div>
+                <ul class="ui-win__rows">
+                  <li class="ui-win__row is-sel" data-row><span class="ui-avatar" data-tone="1"><svg class="ui-icon" viewBox="0 0 16 16"><rect x="2.5" y="5" width="11" height="8" rx="1.5"/><path d="M6 5V3.5h4V5"/></svg></span><span class="ui-win__who">NVIDIA</span><span class="ui-win__sub">Software Engineer, DL Kernel Libraries</span><span class="ui-win__st is-you" data-st>836 filings</span><span class="ui-win__age">5d</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2"><svg class="ui-icon" viewBox="0 0 16 16"><rect x="2.5" y="5" width="11" height="8" rx="1.5"/><path d="M6 5V3.5h4V5"/></svg></span><span class="ui-win__who">Apple</span><span class="ui-win__sub">AR/VR Software Engineer, Spatial System UI</span><span class="ui-win__st" data-st>1,710 filings</span><span class="ui-win__age">5d</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3"><svg class="ui-icon" viewBox="0 0 16 16"><rect x="2.5" y="5" width="11" height="8" rx="1.5"/><path d="M6 5V3.5h4V5"/></svg></span><span class="ui-win__who">ServiceNow</span><span class="ui-win__sub">Associate Software Engineer</span><span class="ui-win__st" data-st>251 filings</span><span class="ui-win__age">4d</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4"><svg class="ui-icon" viewBox="0 0 16 16"><rect x="2.5" y="5" width="11" height="8" rx="1.5"/><path d="M6 5V3.5h4V5"/></svg></span><span class="ui-win__who">Cadence</span><span class="ui-win__sub">Software Engineer, new grad Dec 2026</span><span class="ui-win__st" data-st>88 filings</span><span class="ui-win__age">5d</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5"><svg class="ui-icon" viewBox="0 0 16 16"><rect x="2.5" y="5" width="11" height="8" rx="1.5"/><path d="M6 5V3.5h4V5"/></svg></span><span class="ui-win__who">Toyota</span><span class="ui-win__sub">AI/ML Platform Engineer</span><span class="ui-win__st" data-st>66 filings</span><span class="ui-win__age">5d</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1"><svg class="ui-icon" viewBox="0 0 16 16"><rect x="2.5" y="5" width="11" height="8" rx="1.5"/><path d="M6 5V3.5h4V5"/></svg></span><span class="ui-win__who">American Family</span><span class="ui-win__sub">Associate Technical Engineer, Cloud</span><span class="ui-win__st" data-st>19 filings</span><span class="ui-win__age">5d</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2"><svg class="ui-icon" viewBox="0 0 16 16"><rect x="2.5" y="5" width="11" height="8" rx="1.5"/><path d="M6 5V3.5h4V5"/></svg></span><span class="ui-win__who">Boeing</span><span class="ui-win__sub">Entry-Level Software Engineer, Developer</span><span class="ui-win__st" data-st>6 filings</span><span class="ui-win__age">5d</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3"><svg class="ui-icon" viewBox="0 0 16 16"><rect x="2.5" y="5" width="11" height="8" rx="1.5"/><path d="M6 5V3.5h4V5"/></svg></span><span class="ui-win__who">Boeing</span><span class="ui-win__sub">Embedded Software Engineer, Entry-Level</span><span class="ui-win__st" data-st>6 filings</span><span class="ui-win__age">5d</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4"><svg class="ui-icon" viewBox="0 0 16 16"><rect x="2.5" y="5" width="11" height="8" rx="1.5"/><path d="M6 5V3.5h4V5"/></svg></span><span class="ui-win__who">Baxter</span><span class="ui-win__sub">Software Engineer</span><span class="ui-win__st" data-st>6 filings</span><span class="ui-win__age">5d</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="app__pane app__pane--open">
+          <div class="ui ui-doc" data-ui="doc" data-ui-still>
+            <article class="ui-doc__page">
+              <div class="ui-doc__label">NVIDIA · Santa Clara, CA · On-site</div>
+              <div class="ui-doc__title">Software Engineer, DL Kernel Libraries, New College Grad 2027</div>
+              <div class="ui-doc__text">Level: new grad or entry. Field: software. Posted 21 November 2026 on NVIDIA's own career site.</div>
+              <div class="ui-doc__text"><mark class="ui-doc__mark is-on">H-1B: 836 filings</mark> for software roles at NVIDIA in recent Department of Labor data.</div>
+              <div class="ui-doc__text">Pay: not given in the posting. Years asked: none found.</div>
+              <div class="ui-doc__text">Level, years and sponsorship tags are read from the posting by simple rules, so read the posting itself before you apply.</div>
+              <div class="ui-doc__text"><mark class="ui-doc__mark" data-kind="Apply" data-msg="Opens the posting on NVIDIA's own careers site." data-where="No sign-up, no redirect">Apply</mark> takes you to the company's page for this job.</div>
+              <div class="ui-doc__text">Found on the speedyapply new-grad list. The link goes to NVIDIA's own Workday page, not a copy of it.</div>
+              <div class="ui-doc__text">Filters on: new grad, software, H-1B filings. Sorted by newest.</div>
+              <div class="ui-doc__text">More new-grad roles with H-1B filings sit in the list on the left, newest first.</div>
+            </article>
+            <aside class="ui-doc__note ui-panel is-on" aria-live="polite">
+              <div class="ui-doc__kind"><span class="ui-doc__dot"></span><span data-doc-kind>H-1B</span></div>
+              <div class="ui-doc__msg" data-doc-msg>836 certified software filings, US Department of Labor data</div>
+              <div class="ui-doc__where" data-doc-where>FY2025 Q4 and FY2026 Q3</div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="apps" aria-labelledby="apps-h">
+    <div class="wrap">
+      <div data-moment="liquid-type">
+        <h2 class="mo-lt__type" id="apps-h">All three apps are live</h2>
+        <p class="statement__line">Each one has its own site. EyeLine downloads from GitHub, FreshRoles updates several times a day, and Start Today runs in your browser.</p>
+      </div>
+      <div class="grid apptiles">
+        <a class="apptile m-zoom span-4" href="https://bytekumar.github.io/EyeLine/"><img src="img/eyeline-icon.png" alt="" width="144" height="144" loading="lazy" decoding="async"><span><b>EyeLine</b><small>Mac app, on GitHub</small></span></a>
+        <a class="apptile m-zoom span-4" href="https://bytekumar.github.io/jobboard/"><img src="img/freshroles-icon.svg" alt="" width="56" height="56" loading="lazy" decoding="async"><span><b>FreshRoles</b><small>Job board, on GitHub Pages</small></span></a>
+        <a class="apptile m-zoom span-4" href="https://start-today-inky.vercel.app/"><img src="img/starttoday-icon.svg" alt="" width="56" height="56" loading="lazy" decoding="async"><span><b>Start Today</b><small>Weight-loss tracker, on Vercel</small></span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section g2" id="starttoday" aria-labelledby="starttoday-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="starttoday-h">Start Today, a weight-loss companion. <span class="muted">It logs your day.</span></h2>
+          <p><a class="link" href="https://start-today-inky.vercel.app/">Try Start Today</a></p>
+        </div>
+        <div class="grid">
+          <article class="card card--row card--open span-6 m-nolift">
+            <h3>Ticks off 6 daily habits</h3>
+            <p>Gym, meal plan, water, workout, steps and bedtime, one tap each. The streak only breaks if you miss twice.</p>
+            <div class="panel">
+              <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:340px;--ax:max(24px, 50% - 170px);--ay:40px;--ay-sm:24px" data-ui-loop>
+                <div class="ui ui-panel ui-checks" data-ui="checklist">
+                  <div class="ui-checks__head"><div class="ui-title">Daily habits</div><span class="ui-spacer"></span><div class="ui-meta" data-checks-count>4 of 6</div></div>
+                  <div class="ui-checks__bar"><i data-checks-bar style="--k:0.67"></i></div>
+                  <ul class="ui-checks__list">
+                    <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Went to the gym</span></li>
+                    <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Followed my meal plan</span></li>
+                    <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Drank enough water</span></li>
+                    <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Completed my workout</span></li>
+                    <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Reached my step goal</span></li>
+                    <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Slept on time</span></li>
+                  </ul>
+                </div>
+              </div></div>
+            </div>
+          </article>
+          <article class="card card--row card--open span-6 m-nolift">
+            <h3>Logs meals from 40+ foods</h3>
+            <p>Search the food list or add your own, and calories and protein add up against the day's target.</p>
+            <div class="panel">
+              <div class="stage stage--fade-b"><div class="at-rise fit to-edge" style="--fit-max:400px;--ax:max(24px, 50% - 200px);--ay:56px;--ay-sm:24px">
+                <div class="ui ui-panel ui-search" data-ui="search">
+                  <div class="ui-search__field">
+                    <svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>
+                    <span class="ui-search__q"><span data-search-q>chicken</span><i class="ui-search__caret"></i></span>
+                    <kbd class="ui-search__kbd">Search foods</kbd>
+                  </div>
+                  <div class="ui-search__group">Foods</div>
+                  <ul class="ui-search__list" data-search-list>
+                    <li class="ui-search__row is-sel"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M3 9.5h10a5 5 0 0 1-10 0z"/><path d="M8 4.5v2"/></svg></span><span class="ui-search__t"><b>Chicken</b> breast, grilled, 150 g</span><span class="ui-search__m">248 kcal</span></li>
+                    <li class="ui-search__row"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M3 9.5h10a5 5 0 0 1-10 0z"/><path d="M8 4.5v2"/></svg></span><span class="ui-search__t"><b>Chicken</b> curry, 1 cup</span><span class="ui-search__m">300 kcal</span></li>
+                    <li class="ui-search__row"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M8 3.5v9M3.5 8h9"/></svg></span><span class="ui-search__t">Add your own food</span><span class="ui-search__m">Custom</span></li>
+                  </ul>
+                  <div class="ui-search__foot"><span><kbd>&uarr;</kbd><kbd>&darr;</kbd> to move</span><span><kbd>Enter</kbd> to add</span></div>
+                </div>
+              </div></div>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="card card--row card--open span-6 m-nolift">
+          <h3>Awards 22 badges for showing up</h3>
+          <p>Streaks, food logs, workouts and the first kilo each earn one, from Three Days In to Thirty Days.</p>
+          <div class="panel">
+            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:380px;--ax:32px;--ay:calc(100% - 180px);--ay-sm:calc(100% - 180px)">
+              <div class="ui ui-notify" data-ui="notify">
+                <ul class="ui-notify__list" data-notify-list>
+                  <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M6.5 9.5 9.5 6.5"/><path d="M7 4.5 8.6 2.9a2.5 2.5 0 0 1 3.5 3.5L10.5 8M9 11.5l-1.6 1.6a2.5 2.5 0 0 1-3.5-3.5L5.5 8"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Never Missed Twice<time>now</time></span><span class="ui-note__body">A 7-day streak with no double misses.</span></span></li>
+                  <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h7l1.5 1.5v9.5H4z"/><path d="M6.5 6h4M6.5 8.5h4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Food Detective<time>2d</time></span><span class="ui-note__body">Logged food on 7 days.</span></span></li>
+                  <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M8 13.5S2.5 10.2 2.5 6.4A2.9 2.9 0 0 1 8 5a2.9 2.9 0 0 1 5.5 1.4c0 3.8-5.5 7.1-5.5 7.1z"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Kind to Yourself<time>4d</time></span><span class="ui-note__body">Finished a gentle-mode day.</span></span></li>
+                </ul>
+              </div>
+            </div></div>
+          </div>
+        </article>
+        <article class="card card--row card--open span-6 m-nolift">
+          <h3>Counts 3 tiny wins as a full day</h3>
+          <p>Gentle mode is for hard days: a glass of water, a short walk and one good meal keep the streak.</p>
+          <div class="panel">
+            <div class="stage stage--fade-b"><div class="at-right to-edge" style="--ax:32px;--ay:56px">
+              <div class="ui ui-panel ui-toggles" data-ui="toggles">
+                <div class="ui-head">
+                  <svg class="ui-icon ui-toggles__ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 3c-5.5 0-9 3-9 7.5 0 1 .2 1.8.5 2.5C6 9.5 8.5 8 11 7.5"/></svg>
+                  <div class="ui-title">Gentle mode</div>
+                  <span class="ui-spacer"></span>
+                  <div class="ui-meta" data-tg-count>3 of 4 on</div>
+                </div>
+                <ul class="ui-toggles__list">
+                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Gentle mode</span><span class="ui-tg__sub">3 tiny wins count as a full day</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Gentle mode" tabindex="-1"><i></i></button></li>
+                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Drink a glass of water</span><span class="ui-tg__sub">Tiny win</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Drink a glass of water" tabindex="-1"><i></i></button></li>
+                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Walk for 10 minutes</span><span class="ui-tg__sub">Tiny win</span></span><button class="ui-switch" type="button" role="switch" aria-checked="false" aria-label="Walk for 10 minutes" tabindex="-1"><i></i></button></li>
+                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Eat one meal with protein</span><span class="ui-tg__sub">Tiny win</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Eat one meal with protein" tabindex="-1"><i></i></button></li>
+                </ul>
+              </div>
+            </div></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section statement" id="next" data-moment="word-highlight" aria-label="What comes next">
+    <div class="wrap">
+      <p class="t-label">What comes next</p>
+      <p class="mo-wh__text">I build products end to end and keep them running after launch. EyeLine, FreshRoles and Start Today are the first three, and every app I ship next gets <strong>its own page</strong> here.</p>
+    </div>
+  </section>
+
+  <section class="section" id="about" aria-labelledby="about-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5">
+          <h2 id="about-h">Chaman Kumar, software engineer in Boston</h2>
+          <p class="t-lead" style="margin-top:var(--s-5)">I write Swift for the Mac and JavaScript for the web, and I run each app myself, from the code to the server it lives on.</p>
+          <ul class="facts">
+            <li>MS Computer Science, Northeastern, December 2026</li>
+            <li>B.Tech Computer Science, Galgotias University, 2022</li>
+            <li>Based in Boston, Massachusetts</li>
+          </ul>
+          <p style="margin-top:var(--s-5)"><a class="link" href="https://github.com/byteKumar">See my code on GitHub</a></p>
+        </div>
+        <div class="frame frame--split frame--lit span-6 start-7" role="img" aria-label="The tools behind the three apps: Swift and macOS for EyeLine, Node.js, GitHub Actions and GitHub Pages for FreshRoles, JavaScript, Python and Vercel for Start Today">
+          <div class="stage stage--fade-b">
+            <div class="at-rise fit" style="--fit-max:460px;--ax:max(24px, 50% - 230px);--ay:56px;--ay-sm:24px">
+              <div class="ui ui-panel tools-ui">
+                <div class="ui-head"><div class="ui-title">What the apps run on</div><span class="ui-spacer"></span><div class="ui-meta">8 tools</div></div>
+                <ul class="tools">
+                  <li><span class="ic-tile ic-tile--40"><img class="ic ic-24" src="assets/icons/swift.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span><b>Swift</b><small>EyeLine, the Mac app</small></span></li>
+                  <li><span class="ic-tile ic-tile--40"><img class="ic ic-24 ic-ink" src="assets/icons/apple.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span><b>macOS</b><small>EyeLine runs on macOS 14 and later</small></span></li>
+                  <li><span class="ic-tile ic-tile--40"><img class="ic ic-24" src="assets/icons/nodejs.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span><b>Node.js</b><small>FreshRoles' job reader</small></span></li>
+                  <li><span class="ic-tile ic-tile--40"><img class="ic ic-24" src="assets/icons/github-actions.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span><b>GitHub Actions</b><small>FreshRoles' scheduled runs</small></span></li>
+                  <li><span class="ic-tile ic-tile--40"><img class="ic ic-24 ic-ink" src="assets/icons/github.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span><b>GitHub Pages</b><small>The EyeLine and FreshRoles sites</small></span></li>
+                  <li><span class="ic-tile ic-tile--40"><img class="ic ic-24" src="assets/icons/javascript.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span><b>JavaScript</b><small>Start Today, in your browser</small></span></li>
+                  <li><span class="ic-tile ic-tile--40"><img class="ic ic-24" src="assets/icons/python.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span><b>Python</b><small>Start Today's build script</small></span></li>
+                  <li><span class="ic-tile ic-tile--40"><img class="ic ic-24 ic-ink" src="assets/icons/vercel.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span><b>Vercel</b><small>Start Today's hosting</small></span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section g2m" id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="group"><div class="grid grid--top">
+        <div class="span-5">
+          <h2 id="faq-h">Questions</h2>
+        </div>
+        <div class="faq span-6 start-7">
+          <div class="faq__item"><h3>Are the apps free?</h3><p>Yes. EyeLine is open source under the MIT licence, and the two websites need no account.</p></div>
+          <div class="faq__item"><h3>Can people on my call see EyeLine?</h3><p>No. macOS keeps the prompter out of screen shares, screenshots and recordings.</p></div>
+          <div class="faq__item"><h3>How often does FreshRoles update?</h3><p>Several times a day, on a GitHub Actions schedule. Each job shows how long ago it was posted.</p></div>
+        </div>
+      </div></div>
+      <div class="grid grid--top">
+        <div class="faq-apps span-5">
+          <p class="t-label muted">Open an app</p>
+          <a class="faq-app m-zoom" href="https://bytekumar.github.io/EyeLine/"><span><b>EyeLine</b><small>Mac app</small></span><img src="img/eyeline-icon.png" alt="" width="144" height="144" loading="lazy"></a>
+          <a class="faq-app m-zoom" href="https://bytekumar.github.io/jobboard/"><span><b>FreshRoles</b><small>Job board</small></span><img src="img/freshroles-icon.svg" alt="" width="56" height="56" loading="lazy"></a>
+          <a class="faq-app m-zoom" href="https://start-today-inky.vercel.app/"><span><b>Start Today</b><small>Weight-loss tracker</small></span><img src="img/starttoday-icon.svg" alt="" width="56" height="56" loading="lazy"></a>
+        </div>
+        <div class="faq span-6 start-7">
+          <div class="faq__item"><h3>How sure are the H-1B counts and tags?</h3><p>A count is the company's software filings in Labor Department data, not a promise for one job. Tags can be wrong, so check the posting.</p></div>
+          <div class="faq__item"><h3>Where does Start Today keep my log?</h3><p>In your browser, on your device. There is no sync, so clearing the browser's data clears the log.</p></div>
+          <p class="faq-link"><a class="link" href="#contact">Ask me something else</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--dark ground-inverse g2m" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div><h2 id="close-h">Write to me about an app or a role</h2><p class="t-lead">All three apps are free to use, no account needed.</p></div>
+        <a class="btn btn--primary" href="https://www.linkedin.com/in/chamankumar5">Contact me on LinkedIn<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      <p class="close__word" aria-hidden="true">Chaman Kumar</p>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span>Chaman Kumar</a>
+          <p class="footer__lede">Mac and web apps, built and run in Boston.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Apps</h3><ul><li><a href="#eyeline">EyeLine</a></li><li><a href="#freshroles">FreshRoles</a></li><li><a href="#starttoday">Start Today</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>About</h3><ul><li><a href="#about">About me</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Questions</h3><ul><li><a href="#faq">Questions</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Elsewhere</h3><ul><li><a href="https://github.com/byteKumar">GitHub</a></li><li><a href="https://www.linkedin.com/in/chamankumar5/">LinkedIn</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Chaman Kumar</span>
+        <div class="socials"></div>
+        <span class="credits">Product names and logos are trademarks of their owners</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="Quick actions">
+  <a class="btn btn--primary" href="https://www.linkedin.com/in/chamankumar5">Contact me on LinkedIn</a>
+</nav>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+</body>
+</html>
