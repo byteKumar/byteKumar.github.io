@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Chaman Kumar: Mac and web apps, built in Boston</title>
-<meta name="description" content="EyeLine, FreshRoles and Start Today: a teleprompter under the MacBook notch, a tech job board with no sign-up and a weight-loss tracker, all free to use.">
+<meta name="description" content="EyeLine, FreshRoles, Start Today and PhotoBench: a teleprompter under the MacBook notch, a tech job board, a weight-loss tracker and a photo editor, all free to use.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Chaman Kumar: Mac and web apps, built in Boston">
-<meta property="og:description" content="A teleprompter under the MacBook notch, a tech job board with no sign-up and a weight-loss tracker.">
+<meta property="og:description" content="A teleprompter under the MacBook notch, a tech job board with no sign-up, a weight-loss tracker and a photo editor.">
 <meta property="og:image" content="https://bytekumar.com/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -55,8 +55,9 @@
 <link rel="modulepreload" href="assets/moments/liquid-type/moment.js">
 <link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
 <style>
-  /* nav-cards: one panel height for the three app cards */
+  /* nav-cards: one panel height for the four app cards */
   .menu-card .panel { --p-h: 200px; }
+  .menu-card { align-content: start; }
   .menu-card .panel > img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
   .menu-card .panel > img.is-dark { object-fit: contain; background: #120c07; }
 
@@ -154,7 +155,7 @@
   @media (min-width: 1024px) and (max-width: 1279px) { #starttoday .panel { --p-h: 240px; } }
   @media (max-width: 639px) { #starttoday .panel { --p-h: 160px; } }
 
-  /* the statement and its three apps */
+  /* the statement and its four apps */
   #apps .mo-lt__type { max-width: 9ch; }
   #apps .statement__line { max-width: 52ch; margin-top: var(--s-6); font-size: var(--t-lead); line-height: 1.5; color: var(--ink); }
   .apptiles { margin-top: var(--s-9); }
@@ -184,7 +185,7 @@
   @media (min-width: 640px) and (max-width: 1023px) { #starttoday .grid > .card { grid-column: 1 / -1; } #starttoday .panel { --p-h: 180px; } }
   /* the two splits keep a shorter frame on a phone so each section stays one screen */
   @media (max-width: 639px) { #eyeline .frame--split, #about .frame--split { --ratio: 62.5%; } }
-  /* Questions: the three apps beside the second half of the answers */
+  /* Questions: the four apps beside the second half of the answers */
   .faq-apps { display: grid; gap: var(--s-4); align-content: start; }
   .faq-app { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--s-4); max-width: 320px; padding-block: var(--s-2); border-bottom: 1px solid var(--line); }
   .faq-app img { width: 56px; height: 56px; border-radius: 14px; flex: none; }
@@ -210,7 +211,7 @@
      voice: facts only, a terse first person (copy-registers.md 1)
      plan: 1 hero, EyeLine at work during a screen share (object, 1 screen) · 2 #eyeline split-text-left, its
            Script and Settings window (object, 1) · 3 #freshroles app-frame, the new-grad list beside an open
-           NVIDIA posting (object, 1) · 4 #apps statement with the three app tiles (type, 1)
+           NVIDIA posting (object, 1) · 4 #apps statement with the four app tiles (type, 1)
            · 5 #starttoday features-2x2, four fragments (use, 2) · 6 #next word-highlight statement (type, 1)
            · 7 #about split, the tools as a panel of real icons (icons, 1) · 8 #faq (calm, 1; two on a phone)
            · footer.closing (1; two on a phone) -->
@@ -224,20 +225,25 @@
         <a class="nav__link" href="#eyeline">Apps <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <div class="nav__menu">
           <div class="wrap grid">
-            <a class="menu-card span-4" href="#eyeline">
+            <a class="menu-card span-3" href="#eyeline">
               <div class="panel"><img class="frame__img is-dark" src="img/eyeline-prompter.png" alt="The EyeLine prompter, white script on black under the camera" width="640" height="304" loading="lazy"></div>
               <span class="t-card">EyeLine</span>
-              <span class="t-small muted">A teleprompter that hangs from the MacBook notch</span>
+              <span class="t-small muted">A teleprompter under the MacBook notch</span>
             </a>
-            <a class="menu-card span-4" href="#freshroles">
+            <a class="menu-card span-3" href="#freshroles">
               <div class="panel"><img class="frame__img" src="img/freshroles-menu.jpg" alt="The FreshRoles job list with level, pay and H-1B tags" width="820" height="401" loading="lazy"></div>
               <span class="t-card">FreshRoles</span>
-              <span class="t-small muted">Tech jobs from company career pages, no sign-up</span>
+              <span class="t-small muted">Tech jobs from company career pages</span>
             </a>
-            <a class="menu-card span-4" href="#starttoday">
+            <a class="menu-card span-3" href="#starttoday">
               <div class="panel"><img class="frame__img" src="img/starttoday-menu.jpg" alt="Start Today's home screen with its day count and streak" width="820" height="389" loading="lazy"></div>
               <span class="t-card">Start Today</span>
               <span class="t-small muted">Weight, meals and habits, kept in your browser</span>
+            </a>
+            <a class="menu-card span-3" href="https://bytekumar.com/advanced_image_manipulation_and_enhancement_application/">
+              <div class="panel"><img class="frame__img" src="img/photobench-menu.jpg" alt="PhotoBench with a skyline photo, half original and half sepia" width="820" height="400" loading="lazy"></div>
+              <span class="t-card">PhotoBench</span>
+              <span class="t-small muted">Edit a photo in your browser, no account</span>
             </a>
           </div>
         </div>
@@ -395,13 +401,14 @@
   <section class="section" id="apps" aria-labelledby="apps-h">
     <div class="wrap">
       <div data-moment="liquid-type">
-        <h2 class="mo-lt__type" id="apps-h">All three apps are live</h2>
-        <p class="statement__line">Each one has its own site. EyeLine downloads from GitHub, FreshRoles updates several times a day, and Start Today runs in your browser.</p>
+        <h2 class="mo-lt__type" id="apps-h">All four apps are live</h2>
+        <p class="statement__line">Each one has its own site. EyeLine downloads from GitHub, FreshRoles updates several times a day, Start Today runs in your browser, and PhotoBench edits photos on a Java server.</p>
       </div>
       <div class="grid apptiles">
-        <a class="apptile m-zoom span-4" href="https://eyeline.bytekumar.com/"><img src="img/eyeline-icon.png" alt="" width="144" height="144" loading="lazy" decoding="async"><span><b>EyeLine</b><small>Mac app, on GitHub</small></span></a>
-        <a class="apptile m-zoom span-4" href="https://freshroles.bytekumar.com/"><img src="img/freshroles-icon.svg" alt="" width="56" height="56" loading="lazy" decoding="async"><span><b>FreshRoles</b><small>Job board, on GitHub Pages</small></span></a>
-        <a class="apptile m-zoom span-4" href="https://starttoday.bytekumar.com/"><img src="img/starttoday-icon.svg" alt="" width="56" height="56" loading="lazy" decoding="async"><span><b>Start Today</b><small>Weight-loss tracker, on Vercel</small></span></a>
+        <a class="apptile m-zoom span-6" href="https://eyeline.bytekumar.com/"><img src="img/eyeline-icon.png" alt="" width="144" height="144" loading="lazy" decoding="async"><span><b>EyeLine</b><small>Mac app, on GitHub</small></span></a>
+        <a class="apptile m-zoom span-6" href="https://freshroles.bytekumar.com/"><img src="img/freshroles-icon.svg" alt="" width="56" height="56" loading="lazy" decoding="async"><span><b>FreshRoles</b><small>Job board, on GitHub Pages</small></span></a>
+        <a class="apptile m-zoom span-6" href="https://starttoday.bytekumar.com/"><img src="img/starttoday-icon.svg" alt="" width="56" height="56" loading="lazy" decoding="async"><span><b>Start Today</b><small>Weight-loss tracker, on Vercel</small></span></a>
+        <a class="apptile m-zoom span-6" href="https://bytekumar.com/advanced_image_manipulation_and_enhancement_application/"><img src="img/photobench-icon.svg" alt="" width="56" height="56" loading="lazy" decoding="async"><span><b>PhotoBench</b><small>Photo editor, in Java on Render</small></span></a>
       </div>
     </div>
   </section>
@@ -503,7 +510,7 @@
   <section class="section statement" id="next" data-moment="word-highlight" aria-label="What comes next">
     <div class="wrap">
       <p class="t-label">What comes next</p>
-      <p class="mo-wh__text">I build products end to end and keep them running after launch. EyeLine, FreshRoles and Start Today are the first three, and every app I ship next gets <strong>its own page</strong> here.</p>
+      <p class="mo-wh__text">I build products end to end and keep them running after launch. EyeLine, FreshRoles, Start Today and PhotoBench are the first four, and every app I ship next gets <strong>its own page</strong> here.</p>
     </div>
   </section>
 
@@ -512,7 +519,7 @@
       <div class="grid">
         <div class="span-5">
           <h2 id="about-h">Chaman Kumar, software engineer in Boston</h2>
-          <p class="t-lead" style="margin-top:var(--s-5)">I write Swift for the Mac and JavaScript for the web, and I run each app myself, from the code to the server it lives on.</p>
+          <p class="t-lead" style="margin-top:var(--s-5)">I write Swift for the Mac and JavaScript and Java for the web, and I run each app myself, from the code to the server it lives on.</p>
           <ul class="facts">
             <li>MS Computer Science, Northeastern, December 2026</li>
             <li>B.Tech Computer Science, Galgotias University, 2022</li>
@@ -520,7 +527,7 @@
           </ul>
           <p style="margin-top:var(--s-5)"><a class="link" href="https://github.com/byteKumar">See my code on GitHub</a></p>
         </div>
-        <div class="frame frame--split frame--lit span-6 start-7" role="img" aria-label="The tools behind the three apps: Swift and macOS for EyeLine, Node.js, GitHub Actions and GitHub Pages for FreshRoles, JavaScript, Python and Vercel for Start Today">
+        <div class="frame frame--split frame--lit span-6 start-7" role="img" aria-label="Tools behind the apps: Swift and macOS for EyeLine, Node.js, GitHub Actions and GitHub Pages for FreshRoles, JavaScript, Python and Vercel for Start Today">
           <div class="stage stage--fade-b">
             <div class="at-rise fit" style="--fit-max:460px;--ax:max(24px, 50% - 230px);--ay:56px;--ay-sm:24px">
               <div class="ui ui-panel tools-ui">
@@ -550,7 +557,7 @@
           <h2 id="faq-h">Questions</h2>
         </div>
         <div class="faq span-6 start-7">
-          <div class="faq__item"><h3>Are the apps free?</h3><p>Yes. EyeLine is open source under the MIT licence, and the two websites need no account.</p></div>
+          <div class="faq__item"><h3>Are the apps free?</h3><p>Yes. EyeLine is open source under the MIT licence, and the websites need no account.</p></div>
           <div class="faq__item"><h3>Can people on my call see EyeLine?</h3><p>No. macOS keeps the prompter out of screen shares, screenshots and recordings.</p></div>
           <div class="faq__item"><h3>How often does FreshRoles update?</h3><p>Several times a day, on a GitHub Actions schedule. Each job shows how long ago it was posted.</p></div>
         </div>
@@ -561,6 +568,7 @@
           <a class="faq-app m-zoom" href="https://eyeline.bytekumar.com/"><span><b>EyeLine</b><small>Mac app</small></span><img src="img/eyeline-icon.png" alt="" width="144" height="144" loading="lazy"></a>
           <a class="faq-app m-zoom" href="https://freshroles.bytekumar.com/"><span><b>FreshRoles</b><small>Job board</small></span><img src="img/freshroles-icon.svg" alt="" width="56" height="56" loading="lazy"></a>
           <a class="faq-app m-zoom" href="https://starttoday.bytekumar.com/"><span><b>Start Today</b><small>Weight-loss tracker</small></span><img src="img/starttoday-icon.svg" alt="" width="56" height="56" loading="lazy"></a>
+          <a class="faq-app m-zoom" href="https://bytekumar.com/advanced_image_manipulation_and_enhancement_application/"><span><b>PhotoBench</b><small>Photo editor</small></span><img src="img/photobench-icon.svg" alt="" width="56" height="56" loading="lazy"></a>
         </div>
         <div class="faq span-6 start-7">
           <div class="faq__item"><h3>How sure are the H-1B counts and tags?</h3><p>A count is the company's software filings in Labor Department data, not a promise for one job. Tags can be wrong, so check the posting.</p></div>
@@ -576,7 +584,7 @@
   <div class="wrap">
     <div class="closing__cta close--word">
       <div class="section-head--split">
-        <div><h2 id="close-h">Write to me about an app or a role</h2><p class="t-lead">All three apps are free to use, no account needed.</p></div>
+        <div><h2 id="close-h">Write to me about an app or a role</h2><p class="t-lead">All four apps are free to use, no account needed.</p></div>
         <a class="btn btn--primary" href="https://www.linkedin.com/in/chamankumar5">Contact me on LinkedIn<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
       </div>
       <p class="close__word" aria-hidden="true">Chaman Kumar</p>
@@ -587,7 +595,7 @@
           <a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span>Chaman Kumar</a>
           <p class="footer__lede">Mac and web apps, built and run in Boston.</p>
         </div>
-        <div class="span-2 footer__col"><h3>Apps</h3><ul><li><a href="#eyeline">EyeLine</a></li><li><a href="#freshroles">FreshRoles</a></li><li><a href="#starttoday">Start Today</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Apps</h3><ul><li><a href="#eyeline">EyeLine</a></li><li><a href="#freshroles">FreshRoles</a></li><li><a href="#starttoday">Start Today</a></li><li><a href="https://bytekumar.com/advanced_image_manipulation_and_enhancement_application/">PhotoBench</a></li></ul></div>
         <div class="span-2 footer__col"><h3>About</h3><ul><li><a href="#about">About me</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Questions</h3><ul><li><a href="#faq">Questions</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Elsewhere</h3><ul><li><a href="https://github.com/byteKumar">GitHub</a></li><li><a href="https://www.linkedin.com/in/chamankumar5/">LinkedIn</a></li></ul></div>
